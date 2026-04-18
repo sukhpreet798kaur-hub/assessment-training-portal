@@ -1,0 +1,41 @@
+version: "3.8"
+
+services:
+  web:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: assessment_training_web
+    ports:
+      - "8081:80"
+    volumes:
+      # Mount your app directory into the container for live editing
+      - ../app:/var/www/html
+    environment:
+      # DB env vars for PHP (future use)
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: traininghub 
+      DB_USER: portal_user
+      DB_PASSWORD: TrainPortal@2026
+    depends_on:
+      - db
+
+  db:
+    image: mysql:8.0
+    container_name: assessment_training_db
+    environment:
+      MYSQL_DATABASE: traininghub
+      MYSQL_USER: portal_user
+      MYSQL_PASSWORD: TrainPortal@2026
+      MYSQL_ROOT_PASSWORD: RootPortal@2026
+    ports:
+      - "3307:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      # Optional: if you want automatic schema/seed on first run
+      - ../app/db/schema.sql:/docker-entrypoint-initdb.d/1-schema.sql
+      - ../app/db/seed.sql:/docker-entrypoint-initdb.d/2-seed.sql
+
+volumes:
+  db_data:
