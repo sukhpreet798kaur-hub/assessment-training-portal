@@ -4,8 +4,18 @@ pipeline {
     environment {
         COMPOSE_FILE = 'docker/docker-compose.yml'
         APP_URL      = 'http://localhost:8081'
-    }
+        DB_HOST      = 'db'
+        DB_PORT      = '3306'
+        DB_NAME      = 'traininghub'
+        DB_USER      = 'portal_user'
+        DB_PASSWORD  = 'TrainPortal@2026'
 
+        MYSQL_DATABASE      = 'traininghub'
+        MYSQL_USER          = 'portal_user'
+        MYSQL_PASSWORD      = 'TrainPortal@2026'
+        MYSQL_ROOT_PASSWORD = 'RootPortal@2026'
+    }
+       
     stages {
         stage('Checkout') {
             steps {
